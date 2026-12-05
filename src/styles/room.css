@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Room
+   ========================================================================== */
+
+.room-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  isolation: isolate;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+/* Visible from the first paint, so the controls never wait on WebGL. */
+body[data-stage='room'] .room-ui {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 600ms var(--ease-out), visibility 0s;
+}
+.room-ui > * { pointer-events: auto; }
+/* The room is lit by neons behind this text: a soft dark halo keeps it legible. */
+.room-id { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 18px rgba(0, 0, 0, 0.85); }
+
+.room-id {
+  position: absolute;
+  top: var(--edge-t);
+  left: var(--edge-l);
+  pointer-events: none;
+}
+.room-id .wordmark { font-size: 14px; }
+.room-id__role {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+.room-lang {
+  position: absolute;
+  top: var(--edge-t);
+  right: var(--edge-r);
+}
+
+
+/* A floor of shadow under the hint so it never sits on busy keycaps. */
+.room-ui::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(150px, 32vh);
+  background: linear-gradient(0deg, rgba(1, 2, 6, 0.92) 0%, rgba(1, 2, 6, 0.7) 45%, rgba(1, 2, 6, 0) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+/* Up close at the computer, the screen is the interface: the shadow floor
+   steps aside and the hint gets its own backing. */
+.room-ui::after { transition: opacity 240ms ease; }
+.room-ui.is-closeup::after { opacity: 0; }
+.room-ui.is-closeup .room-start__hint {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(2, 5, 15, 0.8);
+  color: var(--ink-2);
+}
+.room-start-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--edge-b) + 8px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+/* Keyboard and screen readers only: the way through the room one step at a
+   time (turn the computer on, then open the portfolio). Out of sight until it
+   has keyboard focus, so pointer visitors go through the computer itself. */
+.room-start {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  white-space: nowrap;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 10px 0 24px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(3, 6, 16, 0.78);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  transition: border-color 200ms ease, transform 160ms var(--ease-out), background-color 200ms ease;
+}
+.room-start:focus-visible { clip-path: none; opacity: 1; pointer-events: auto; }
+.room-start[aria-disabled='true'] { color: var(--ink-3); }
+.room-start__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy-950);
+  font-family: var(--font-pixel);
+  font-size: 20px;
+  line-height: 1;
+}
+.room-start__key .icon { width: 15px; height: 15px; stroke-width: 2.25; }
+.room-start:active { transform: translateX(-50%) scale(0.97); }
+/* A click that misses the computer: the hint lights up gold for a moment. */
+.room-start__hint.is-nudged { animation: hint-nudge 900ms var(--ease-out); }
+@keyframes hint-nudge {
+  0%, 30% { color: var(--gold); text-shadow: 0 0 14px rgba(245, 200, 66, 0.6), 0 1px 8px rgba(0, 0, 0, 0.9); }
+  100% { color: var(--ink-3); }
+}
+.room-start__hint {
+  pointer-events: none;
+  font-size: 13px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Radio mirror controls: off-screen until a keyboard user tabs into them. */
+.radio-controls {
+  position: absolute;
+  left: var(--edge-l);
+  bottom: calc(var(--edge-b) + 8px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: rgba(3, 6, 16, 0.85);
+  border: 1px solid var(--gold-line);
+  clip-path: inset(50%);
+  opacity: 0;
+}
+.radio-controls:focus-within { clip-path: none; opacity: 1; z-index: 2; }
+/* Touch screens: the 3D radio's keys are a few pixels wide on a phone, so its
+   play and next buttons stay on screen, under the language switch. The track
+   name stays for screen readers only. */
+@media (pointer: coarse) {
+  .radio-controls {
+    left: auto;
+    right: var(--edge-r);
+    top: calc(var(--edge-t) + 54px);
+    bottom: auto;
+    padding: 4px;
+    gap: 4px;
+    clip-path: none;
+    opacity: 1;
+  }
+  .radio-controls__now {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Touch: closes Paint or the Encyclopedia, in the start button's place. */
+.room-close-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(3, 6, 16, 0.85);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  transition: transform 160ms var(--ease-out);
+}
+.room-close-app .icon { color: var(--gold); }
+.room-close-app:active { transform: scale(0.97); }
+.radio-controls__now { font-size: 13px; color: var(--ink-2); max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Site: "on air" button, three bars that dance while the radio plays. */
+.radio-mini__bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; }
+.radio-mini__bars i {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gold);
+  transform-origin: bottom;
+  animation: radio-bar 900ms ease-in-out infinite;
+}
+.radio-mini__bars i:nth-child(2) { animation-delay: -300ms; animation-duration: 760ms; }
+.radio-mini__bars i:nth-child(3) { animation-delay: -560ms; animation-duration: 1040ms; }
+@keyframes radio-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .radio-mini:hover .radio-mini__bars i { animation-play-state: paused; }
+}

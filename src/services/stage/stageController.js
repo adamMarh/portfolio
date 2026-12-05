@@ -6,8 +6,11 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { mountPortfolioSolarSystem } from '../solar/portfolioRuntime.js';
-import { createDesktopScreen } from './desktopScreen.js';
-import { createRoomScene } from './roomScene.js';
+import { createDesktopScreen } from './desktop/index.js';
+import { createRoomScene } from './room/index.js';
+import { clamp01 } from '../../utils/math.js';
+import { easeCamera, easeOut } from './easing.js';
+import { WALL_Z } from './room/constants.js';
 import { createCrtPassShader, createGradePassShader } from './crtShader.js';
 import { stage, setStage, prefersReducedMotion, markStageMounted } from './state.js';
 import { globalEventBus } from '../../utils/eventBus.js';
@@ -24,35 +27,10 @@ const ROOM_FOV = 50;
 // Seated in front of the desk; the CRT sits a little right of centre.
 const SEAT = new THREE.Vector3(-0.02, 1.2, 0.85);
 const LOOK = new THREE.Vector3(0.05, 1.1, -0.5);
-const WALL_Z = -0.66;
 const DIVE_MS = 1800;
 const REVEAL_MS = 1100;
 const PULLBACK_MS = 1500;
 
-// cubic-bezier(0.77, 0, 0.175, 1): strong ease-in-out for camera moves.
-function bezier(x1, y1, x2, y2) {
-  const cx = 3 * x1;
-  const bx = 3 * (x2 - x1) - cx;
-  const ax = 1 - cx - bx;
-  const cy = 3 * y1;
-  const by = 3 * (y2 - y1) - cy;
-  const ay = 1 - cy - by;
-  const sampleX = (t) => ((ax * t + bx) * t + cx) * t;
-  const sampleY = (t) => ((ay * t + by) * t + cy) * t;
-  return (x) => {
-    let t = x;
-    for (let i = 0; i < 6; i++) {
-      const dx = sampleX(t) - x;
-      const d = (3 * ax * t + 2 * bx) * t + cx;
-      if (Math.abs(dx) < 1e-5 || Math.abs(d) < 1e-6) break;
-      t -= dx / d;
-    }
-    return sampleY(Math.min(1, Math.max(0, t)));
-  };
-}
-const easeCamera = bezier(0.77, 0, 0.175, 1);
-const easeOut = bezier(0.16, 1, 0.3, 1);
-const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
 function loadFonts() {
   const fonts = ['26px VT323', '190px "Tilt Neon"', '34px "Permanent Marker"', '700 30px Orbitron', '900 86px Orbitron', '600 18px "Exo 2"'];

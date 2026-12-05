@@ -27,10 +27,15 @@ npm run preview
 ## Architecture
 
 - `src/components/` — React overlay and navigation components
-- `src/services/solar/` — Three.js scene, runtime, texture, and math services
-- `src/data/portfolio.js` — solar-system project metadata
-- `src/i18n/translations.js` — bilingual profile and project copy
-- `styles/portfolio-solaire.css` — visual system and responsive layout
+- `src/context/`, `src/hooks/`, `src/i18n/` — language state, stage hook, bilingual copy
+- `src/data/` — project metadata and encyclopedia entries
+- `src/services/stage/` — stage controller (camera, transitions, input), CRT shaders, easing
+  - `room/` — the 3D room, one module per object (monitor, radio, neons, window…)
+  - `desktop/` — the in-monitor 90s desktop: layout constants, pixel art, wallpaper, screen logic
+- `src/services/solar/` — Three.js solar-system scene, runtime, textures, math
+- `src/services/audio/`, `src/services/radio/` — sound effects and the radio player
+- `src/styles/` — stylesheet split by area; `index.css` fixes the cascade order
+- `src/utils/` — small shared helpers
 
 ## Content policy
 

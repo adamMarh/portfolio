@@ -1,0 +1,150 @@
+/* ---------- shared pieces ---------- */
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: rgba(2, 5, 15, 0.6);
+}
+.lang-toggle__option {
+  min-width: 44px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--ink-3);
+  transition: color 160ms ease, background-color 160ms ease, transform 160ms var(--ease-out);
+}
+.lang-toggle__option[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--navy-950);
+}
+.lang-toggle__option:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) {
+  .lang-toggle__option[aria-pressed='false']:hover { color: var(--ink); }
+}
+
+.icon-button,
+.power-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: rgba(2, 5, 15, 0.6);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 160ms var(--ease-out);
+}
+.icon-button { width: 44px; }
+.power-button { padding: 0 18px 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; }
+.icon-button:active,
+.power-button:active { transform: scale(0.96); }
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover,
+  .power-button:hover { border-color: var(--gold); color: var(--gold); }
+  .power-button:hover .icon { transform: rotate(-12deg); }
+}
+.power-button .icon { transition: transform 200ms var(--ease-out); }
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy-950);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 8px 24px -10px rgba(245, 200, 66, 0.55);
+  transition: background-color 160ms ease, transform 160ms var(--ease-out), box-shadow 200ms ease;
+}
+.button-primary .icon { transition: transform 200ms var(--ease-out); }
+.button-primary:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover { background: var(--gold-strong); box-shadow: 0 12px 28px -10px rgba(245, 200, 66, 0.7); }
+  .button-primary:hover .icon { transform: translate(2px, -2px); }
+}
+
+/* External links: a gold scanline sweep on click, like a CRT refresh. */
+.button-primary,
+.icon-button { position: relative; overflow: hidden; isolation: isolate; }
+.is-launching::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(0deg, rgba(2, 5, 15, 0.18) 0 1px, transparent 1px 3px),
+    linear-gradient(100deg, transparent 25%, rgba(244, 241, 232, 0.75) 50%, transparent 75%);
+  transform: translateX(-110%);
+  animation: link-sweep 380ms var(--ease-out) forwards;
+  pointer-events: none;
+}
+@keyframes link-sweep {
+  to { transform: translateX(110%); }
+}
+
+.launch-toast {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: calc(var(--edge-b) + 44px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: var(--surface-solid);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 200ms ease, transform 240ms var(--ease-out);
+}
+.launch-toast .icon { width: 16px; height: 16px; color: var(--gold); }
+.launch-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+/* In a project view, centre the note in the free space beside the panel. */
+body.is-detail-view .launch-toast { left: calc(min(600px, 46vw) + (100vw - min(600px, 46vw)) / 2); }
+@media (max-width: 1100px) {
+  body.is-detail-view .launch-toast { left: calc(min(560px, 54vw) + (100vw - min(560px, 54vw)) / 2); }
+}
+@media (max-width: 820px), (max-height: 520px) {
+  /* Phones: the panel is a bottom sheet, so the note sits under the top bar. */
+  .launch-toast,
+  body.is-detail-view .launch-toast { left: 50%; bottom: auto; top: calc(var(--topbar-total) + 10px); }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

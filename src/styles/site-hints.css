@@ -1,0 +1,90 @@
+/* ---------- hints ---------- */
+
+.site-hint {
+  position: fixed;
+  z-index: 20;
+  left: var(--edge-l);
+  right: var(--edge-r);
+  bottom: var(--edge-b);
+  text-align: center;
+  transform: translateY(6px);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+}
+body[data-stage='site'] .site-ui > .site-hint.is-done,
+body.is-detail-view .site-ui > .site-hint { opacity: 0; transition-delay: 0s; }
+
+#drag-hint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 18;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(2, 5, 15, 0.82);
+  color: var(--ink-2);
+}
+body:not(.is-detail-view) #drag-hint { opacity: 0 !important; }
+
+#tooltip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 26;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-line);
+  background: rgba(2, 5, 15, 0.9);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.selection-arrow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.selection-arrow__label {
+  max-width: 280px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: rgba(2, 5, 15, 0.9);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.selection-arrow__stem {
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(var(--gold), rgba(245, 200, 66, 0));
+}

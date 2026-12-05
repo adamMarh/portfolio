@@ -3,7 +3,7 @@ import { loadStage } from './services/sceneLoader.js';
 import { startRadioOnLoad } from './services/radio/radioPlayer.js';
 import PortfolioOverlay from './components/PortfolioOverlay.jsx';
 import { LanguageProvider } from './context/LanguageContext.jsx';
-import '../styles/portfolio-solaire.css';
+import './styles/index.css';
 
 function AppContent() {
   useEffect(() => {

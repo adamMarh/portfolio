@@ -1,0 +1,22 @@
+/* Dev-only (?stageDebug=…): settle every transition so screenshots show end states. */
+body.stage-debug *,
+body.stage-debug *::before,
+body.stage-debug *::after { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  #stage-fade,
+  #intro-fade,
+  .site-ui > *,
+  .room-ui { transition-duration: 300ms !important; transition-property: opacity, visibility !important; }
+  .panel__body { transition: opacity 200ms ease !important; }
+  .panel__body.is-switching { filter: none; }
+  .is-launching::after { display: none; }
+  .launch-toast { transition: opacity 200ms ease !important; transform: translate(-50%, 0); }
+}
