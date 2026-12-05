@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Portfolio Solaire — room + solar-system portfolio
+   Identity: deep navy, gold, Orbitron display, Exo 2 text. The room's own
+   colour lives in WebGL; this file styles the controls laid over it.
+   ========================================================================== */
+
+:root {
+  --gold: #f5c842;
+  --gold-strong: #ffd968;
+  --gold-soft: rgba(245, 200, 66, 0.12);
+  --gold-line: rgba(245, 200, 66, 0.24);
+  --cyan: #65dcff;
+  --navy-950: #02050f;
+  --navy-900: #050b1d;
+  --surface: rgba(5, 11, 29, 0.88);
+  --surface-solid: #070e24;
+  --ink: #f4f1e8;
+  --ink-2: rgba(244, 241, 232, 0.76);
+  --ink-3: rgba(244, 241, 232, 0.6);
+  --hairline: rgba(244, 241, 232, 0.1);
+
+  --font-display: 'Orbitron', 'Exo 2', sans-serif;
+  --font-text: 'Exo 2', system-ui, sans-serif;
+  --font-pixel: 'VT323', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --gutter: clamp(16px, 2.2vw, 32px);
+  --topbar-h: 68px;
+  --radius: 10px;
+
+  /* Notch, Dynamic Island, home indicator (needs viewport-fit=cover). Every
+     control pinned to an edge keeps at least the gutter, more where the
+     hardware cuts in. */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --edge-t: max(var(--gutter), var(--safe-t));
+  --edge-r: max(var(--gutter), var(--safe-r));
+  --edge-b: max(var(--gutter), var(--safe-b));
+  --edge-l: max(var(--gutter), var(--safe-l));
+  --topbar-total: calc(var(--topbar-h) + var(--safe-t));
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  color-scheme: dark;
+  overflow: hidden;
+  height: 100%;
+  /* Touch: no grey flash over tapped controls (each has its own :active),
+     no font inflation in landscape, no rubber band or pull-to-refresh
+     behind a full-screen scene. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  height: 100%;
+  overscroll-behavior: none;
+  background: var(--navy-950);
+  color: var(--ink);
+  font-family: var(--font-text);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--gold); color: var(--navy-950); }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+a { color: inherit; }
+/* Taps fire at once (no double-tap-zoom wait); holding a control never
+   selects its label or opens the link callout. Body copy stays selectable. */
+button, a, input { touch-action: manipulation; }
+button, .button-primary, .icon-button, .lang-toggle, .room-start, .index__toggle, .zoom-control {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+ol, ul { list-style: none; }
+
+.icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+.portfolio-app {
+  position: fixed;
+  inset: 0;
+}

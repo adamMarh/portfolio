@@ -1,0 +1,73 @@
+/* ---------- zoom ---------- */
+
+.zoom-control {
+  position: fixed;
+  z-index: 30;
+  right: var(--edge-r);
+  bottom: var(--edge-b);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+body.is-detail-view .site-ui > .zoom-control { opacity: 0; visibility: hidden; transition-delay: 0s; }
+.zoom-step {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--gold);
+  transition: background-color 160ms ease, transform 160ms var(--ease-out);
+}
+.zoom-step:active { transform: scale(0.92); }
+@media (hover: hover) and (pointer: fine) {
+  .zoom-step:hover { background: var(--gold-soft); }
+}
+.zoom-icon {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.zoom-icon__handle { stroke-width: 2.4; }
+@media (pointer: coarse) {
+  .zoom-step { width: 44px; height: 44px; padding: 10px; }
+}
+/* A horizontal range turned upright: a vertical writing-mode range only
+   exists in recent browsers, a rotated one renders the same everywhere.
+   Rotated -90deg, the minimum (fully zoomed out) sits at the bottom. */
+.zoom-track { position: relative; width: 28px; height: 128px; }
+.zoom-slider {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 128px;
+  height: 28px;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  touch-action: none;
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.zoom-slider::-webkit-slider-runnable-track { height: 2px; background: var(--gold-line); }
+.zoom-slider::-moz-range-track { height: 2px; background: var(--gold-line); }
+.zoom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.zoom-slider::-moz-range-thumb { width: 16px; height: 16px; border: none; border-radius: 50%; background: var(--gold); }
